@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Admin Dashboard</div>
+    <nav class="nav">
+      <a href="/index.html">ទំព័រដើម</a>
+      <button class="btn btn-ghost" onclick="logout()">ចេញគណនី</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>គ្រប់គ្រងផលិតផល</h2>
+
+    <section class="section">
+      <form id="prodForm" class="form">
+        <input id="name" class="input" placeholder="ឈ្មោះផលិតផល" required/>
+        <input id="price" class="input" type="number" step="0.01" min="0" placeholder="តម្លៃ" required/>
+        <input id="image" class="input full" placeholder="URL រូបភាព (ឧ. https://...)"/>
+        <input id="tag" class="input" placeholder="ប្រភេទ (Steam/DLC/Software)"/>
+        <button id="saveBtn" class="btn btn-primary" type="submit">បន្ថែម</button>
+        <button id="resetBtn" class="btn btn-ghost" type="button">សម្អាត</button>
+      </form>
+    </section>
+
+    <section class="section" id="adminList"></section>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+  <script>
+    if(localStorage.getItem('isLoggedIn')!=='true'){ location.href='/admin/login.html'; }
+  </script>
+</body>
+</html>

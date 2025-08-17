@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+  <main class="center">
+    <section class="card-login">
+      <h2>ចូលប្រើ Admin</h2>
+      <input id="user" class="input-field" placeholder="ឈ្មោះអ្នកប្រើ" />
+      <input id="pass" class="input-field" type="password" placeholder="ពាក្យសម្ងាត់" />
+      <button class="btn-login" onclick="doLogin()">ចូលប្រើ</button>
+      <div class="helper"><a href="/index.html">⬅ ត្រលប់​ទំព័រដើម</a></div>
+    </section>
+  </main>
+  <script>
+    const ADMIN_USER='admin', ADMIN_PASS='12345';
+    function doLogin(){
+      const u=document.getElementById('user').value.trim();
+      const p=document.getElementById('pass').value;
+      if(u===ADMIN_USER && p===ADMIN_PASS){
+        localStorage.setItem('isLoggedIn','true');
+        location.href='/admin/dashboard.html';
+      }else{
+        alert('ឈ្មោះអ្នកប្រើ ឬ ពាក្យសម្ងាត់ មិនត្រឹមត្រូវ');
+      }
+    }
+  </script>
+</body>
+</html>
